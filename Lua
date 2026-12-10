@@ -1,0 +1,258 @@
+local P = game:GetService("Players")
+local lp = P.LocalPlayer
+local pg = lp:WaitForChild("PlayerGui")
+pcall(function() pg.BH_WD:Destroy() end)
+
+local C0 = Color3.fromRGB(10,10,12)
+local C1 = Color3.fromRGB(24,24,28)
+local C2 = Color3.fromRGB(36,36,42)
+local CW = Color3.fromRGB(250,250,252)
+local CM = Color3.fromRGB(165,170,180)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "BH_WD"
+gui.ResetOnSpawn = false
+gui.Parent = pg
+
+local function rnd(o, r)
+	pcall(function()
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(0, r)
+		c.Parent = o
+	end)
+end
+
+local function brd(o, t, col)
+	pcall(function()
+		local s = Instance.new("UIStroke")
+		s.Thickness = t or 1.5
+		s.Color = col or CW
+		s.Parent = o
+	end)
+end
+
+-- ปุ่มย่อหน้าต่าง ⚡B
+local openB = Instance.new("TextButton", gui)
+openB.Size = UDim2.new(0,54,0,54)
+openB.Position = UDim2.new(0,14,0.25,0)
+openB.BackgroundColor3 = C0
+openB.Text = "⚡B"
+openB.TextColor3 = CW
+openB.Font = Enum.Font.GothamBlack
+openB.TextSize = 22
+openB.Visible = false
+rnd(openB, 12)
+brd(openB, 2, CW)
+
+-- หน้าต่างหลัก
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,410,0,245)
+main.Position = UDim2.new(0.5,-205,0.5,-122)
+main.BackgroundColor3 = C0
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+rnd(main, 10)
+brd(main, 1.8, CW)
+
+local line = Instance.new("Frame", main)
+line.Size = UDim2.new(1,-20,0,2)
+line.Position = UDim2.new(0,10,0,34)
+line.BackgroundColor3 = CW
+line.BorderSizePixel = 0
+
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,-80,0,32)
+title.Position = UDim2.new(0,12,0,2)
+title.BackgroundTransparency = 1
+title.Text = "⚡ BLACK HUB ⚡"
+title.TextColor3 = CW
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 13
+
+local xB = Instance.new("TextButton", main)
+xB.Size = UDim2.new(0,24,0,24)
+xB.Position = UDim2.new(1,-30,0,5)
+xB.BackgroundColor3 = CW
+xB.Text = "X"
+xB.TextColor3 = C0
+xB.Font = Enum.Font.GothamBlack
+xB.TextSize = 12
+rnd(xB, 6)
+
+xB.MouseButton1Click:Connect(function() main.Visible = false openB.Visible = true end)
+openB.MouseButton1Click:Connect(function() main.Visible = true openB.Visible = false end)
+
+local side = Instance.new("Frame", main)
+side.Size = UDim2.new(0,115,1,-42)
+side.Position = UDim2.new(0,6,0,38)
+side.BackgroundColor3 = C1
+side.BorderSizePixel = 0
+rnd(side, 8)
+
+local t1 = Instance.new("TextButton", side)
+t1.Size = UDim2.new(1,-10,0,32)
+t1.Position = UDim2.new(0,5,0,8)
+t1.BackgroundColor3 = CW
+t1.Text = "⚡ ดูปของ"
+t1.TextColor3 = C0
+t1.Font = Enum.Font.GothamBold
+t1.TextSize = 11
+rnd(t1, 6)
+
+local t2 = Instance.new("TextButton", side)
+t2.Size = UDim2.new(1,-10,0,32)
+t2.Position = UDim2.new(0,5,0,46)
+t2.BackgroundColor3 = C2
+t2.Text = "⚡ ของที่มี"
+t2.TextColor3 = CW
+t2.Font = Enum.Font.GothamBold
+t2.TextSize = 11
+rnd(t2, 6)
+
+local p1 = Instance.new("Frame", main)
+p1.Size = UDim2.new(1,-130,1,-42)
+p1.Position = UDim2.new(0,125,0,38)
+p1.BackgroundColor3 = C1
+p1.BorderSizePixel = 0
+rnd(p1, 8)
+brd(p1, 1.2, CW)
+
+local p2 = Instance.new("ScrollingFrame", main)
+p2.Size = UDim2.new(1,-130,1,-42)
+p2.Position = UDim2.new(0,125,0,38)
+p2.BackgroundTransparency = 1
+p2.BorderSizePixel = 0
+p2.ScrollBarThickness = 3
+p2.ScrollBarImageColor3 = CW
+p2.CanvasSize = UDim2.new(0,0,0,300)
+p2.Visible = false
+local ul = Instance.new("UIListLayout", p2)
+ul.Padding = UDim.new(0, 5)
+
+local function dupeItem(name, amt)
+	local bp = lp:FindFirstChild("Backpack")
+	if not bp then return "ไม่พบกระเป๋า" end
+	local q = string.lower(name or "")
+	if q == "" then return "ต้องพิมพ์ชื่อของที่มีก่อน" end
+	local found = nil
+	for _, src in ipairs({bp, lp.Character}) do
+		if src then
+			for _, it in ipairs(src:GetChildren()) do
+				if it:IsA("Tool") and string.find(string.lower(it.Name), q, 1, true) then
+					found = it
+					break
+				end
+			end
+		end
+		if found then break end
+	end
+	if not found then return "ไม่พบของชิ้นนี้ในตัว/กระเป๋า" end
+	local n = math.clamp(tonumber(amt) or 1, 1, 100)
+	local ok = 0
+	for _ = 1, n do
+		pcall(function()
+			local cl = found:Clone()
+			cl.Parent = bp
+			ok += 1
+		end)
+	end
+	return "⚡ ดูป [" .. found.Name .. "] +" .. tostring(ok) .. " ชิ้น"
+end
+
+local l1 = Instance.new("TextLabel", p1)
+l1.Size = UDim2.new(1,-14,0,20)
+l1.Position = UDim2.new(0,7,0,6)
+l1.BackgroundTransparency = 1
+l1.Text = "⚡ ชื่อของที่มีในตัว/กระเป๋า:"
+l1.TextColor3 = CW
+l1.TextXAlignment = Enum.TextXAlignment.Left
+l1.Font = Enum.Font.GothamBold
+l1.TextSize = 11
+
+local bName = Instance.new("TextBox", p1)
+bName.Size = UDim2.new(1,-14,0,28)
+bName.Position = UDim2.new(0,7,0,28)
+bName.BackgroundColor3 = C0
+bName.PlaceholderText = "พิมพ์ชื่อไอเทมที่มีอยู่จริง..."
+bName.PlaceholderColor3 = CM
+bName.Text = ""
+bName.TextColor3 = CW
+bName.Font = Enum.Font.GothamBold
+bName.TextSize = 11
+rnd(bName, 6)
+
+local l2 = Instance.new("TextLabel", p1)
+l2.Size = UDim2.new(0.6,0,0,24)
+l2.Position = UDim2.new(0,7,0,64)
+l2.BackgroundTransparency = 1
+l2.Text = "⚡ จำนวนที่ดูป (1-100):"
+l2.TextColor3 = CW
+l2.TextXAlignment = Enum.TextXAlignment.Left
+l2.Font = Enum.Font.GothamBold
+l2.TextSize = 11
+
+local bQty = Instance.new("TextBox", p1)
+bQty.Size = UDim2.new(0,60,0,26)
+bQty.Position = UDim2.new(1,-67,0,63)
+bQty.BackgroundColor3 = C0
+bQty.Text = "10"
+bQty.TextColor3 = CW
+bQty.Font = Enum.Font.GothamBlack
+bQty.TextSize = 12
+rnd(bQty, 6)
+
+local stL = Instance.new("TextLabel", p1)
+stL.Size = UDim2.new(1,-14,0,20)
+stL.Position = UDim2.new(0,7,0,96)
+stL.BackgroundTransparency = 1
+stL.Text = "สถานะ: พร้อมใช้งาน"
+stL.TextColor3 = CM
+stL.TextXAlignment = Enum.TextXAlignment.Left
+stL.Font = Enum.Font.GothamBold
+stL.TextSize = 10
+
+local goB = Instance.new("TextButton", p1)
+goB.Size = UDim2.new(1,-14,0,34)
+goB.Position = UDim2.new(0,7,1,-41)
+goB.BackgroundColor3 = CW
+goB.Text = "⚡ ดูปของทันที ⚡"
+goB.TextColor3 = C0
+goB.Font = Enum.Font.GothamBlack
+goB.TextSize = 12
+rnd(goB, 7)
+
+goB.MouseButton1Click:Connect(function()
+	stL.Text = dupeItem(bName.Text, bQty.Text)
+	stL.TextColor3 = CW
+end)
+
+local function loadBag()
+	for _, ch in ipairs(p2:GetChildren()) do
+		if ch:IsA("Frame") then ch:Destroy() end
+	end
+	local seen = {}
+	for _, src in ipairs({lp:FindFirstChild("Backpack"), lp.Character}) do
+		if src then
+			for _, it in ipairs(src:GetChildren()) do
+				if it:IsA("Tool") and not seen[it.Name] then
+					seen[it.Name] = true
+					local r = Instance.new("Frame", p2)
+					r.Size = UDim2.new(1,-4,0,32)
+					r.BackgroundColor3 = C2
+					r.BorderSizePixel = 0
+					rnd(r, 6)
+
+					local nl = Instance.new("TextLabel", r)
+					nl.Size = UDim2.new(0.68,0,1,0)
+					nl.Position = UDim2.new(0,8,0,0)
+					nl.BackgroundTransparency = 1
+					nl.Text = "⚡ " .. it.Name
+					nl.TextColor3 = CW
+					nl.TextXAlignment = Enum.TextXAlignment.Left
+					nl.Font = Enum.Font.GothamBold
+					nl.TextSize = 11
+
+					local db = Instance.new("TextButton", r)
+					db.Size = UDim2.new(0,52,
